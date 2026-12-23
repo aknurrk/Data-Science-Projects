@@ -1,13 +1,9 @@
-# When does the least squares solver matter?
+# Least squares and QR decomposition
 
-Two regression models can fit the same observations almost equally well and still disagree about the coefficients. I wanted to see when the way we solve the equations makes that difference worse.
+I used least squares to fit lines and curves to data. The example below uses five measurements that drop from 3 to 0.25. I took the log of each measurement, fitted a line and converted the predictions back to the original scale.
 
-I compared the normal equations, classical and modified Gram–Schmidt, Householder QR and NumPy’s `lstsq`. I varied the noise and made the columns of the input matrix increasingly similar.
+![Five observations and the fitted exponential curve](figure.svg)
 
-## What I found
+The last example uses three x values that differ by just a few billionths. I compared the normal equations, NumPy’s `lstsq` and QR decomposition, then checked the largest error for each fit.
 
-The normal equations were fast on smaller examples but lost accuracy as the columns became nearly dependent. Householder QR held up better. The most useful comparison was to look at the error in the coefficients alongside the residuals. A small residual alone can hide a poor estimate.
-
-## Explore the notebook
-
-Open the Jupyter notebook with NumPy, SciPy, pandas and Matplotlib. Start with the full-rank example, then compare the same methods on the ill-conditioned cases. Look at how closely the columns of Q stay perpendicular as the problem gets harder.
+[Open the notebook](Least%20Squares%20%26%20QR%20Decomposition.ipynb) · Python, NumPy and Matplotlib
